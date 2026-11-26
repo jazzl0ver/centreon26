@@ -75,6 +75,49 @@ var xslt_js = {
     revision: 'xslt.js $Revision: 1.5 $'
 };
 
+var xsltPolyfillUrl = (function () {
+    var path = 'xslt-polyfill/xslt-polyfill-1.0.37.min.js';
+    if (document.currentScript && document.currentScript.src && typeof URL === 'function') {
+        return new URL(path, document.currentScript.src).href;
+    }
+    return './include/common/javascript/' + path;
+})();
+
+// Some legacy pages include this file twice. Keep any existing load in progress.
+var xsltPolyfillPromise;
+
+function loadXsltPolyfill() {
+    if (xsltPolyfillPromise) {
+        return xsltPolyfillPromise;
+    }
+
+    window.xsltUsePolyfillOnlyIfNeeded = true;
+    window.xsltDontAutoloadXmlDocs = true;
+    window.xsltPolyfillQuiet = true;
+
+    xsltPolyfillPromise = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = xsltPolyfillUrl;
+        // The script embeds WebAssembly bytes and must be decoded as UTF-8.
+        script.charset = 'utf-8';
+        script.onload = function () {
+            if (typeof window.xsltPolyfillReady !== 'function') {
+                reject(new Error('The XSLT polyfill loaded from ' + xsltPolyfillUrl + ' is not usable'));
+                return;
+            }
+            window.xsltPolyfillReady().then(resolve, reject);
+        };
+        script.onerror = function () {
+            xsltPolyfillPromise = null;
+            script.parentNode.removeChild(script);
+            reject(new Error('Unable to load the XSLT polyfill from ' + xsltPolyfillUrl));
+        };
+        document.head.appendChild(script);
+    });
+
+    return xsltPolyfillPromise;
+}
+
 /**
  * Constructor for client-side XSLT transformations.
  *
@@ -243,11 +286,27 @@ function Transformation() {
 	
 	this.transform = function(target) {
         targetElem = target;
-	    var t = this;
-	
-	    if (!browserSupportsXSLT()) {
-	       return;
-	    }
+        var t = this;
+
+        if (browserSupportsXSLT()) {
+            startTransform(target, t);
+            return;
+        }
+
+        loadXsltPolyfill().then(
+            function () {
+                startTransform(target, t);
+            },
+            function (error) {
+                console.error('XSLT transformation of ' + xml + ' with ' + xslt + ' skipped', error);
+                if (typeof _clear === 'function') {
+                    _clear('centreonMsg');
+                }
+            }
+        );
+    };
+
+    function startTransform(target, t) {
 		
 		if (!document.getElementById("centreonMsg_img")) {
 			 if (typeof _setAlign == 'function') {				
@@ -260,7 +319,7 @@ function Transformation() {
 		}
 		
 		var change = function() {
-            if (xmlRequest.readyState == 4 && xmlRequest.responseXML && xsltRequest.status == 200 && xsltRequest.readyState == 4 && xsltRequest.statusText == "OK" && xsltRequest.responseText ) {
+            if (xmlRequest.readyState == 4 && xmlRequest.responseXML && xsltRequest.readyState == 4 && xsltRequest.status == 200 && xsltRequest.responseText) {
                     if (transformed) {
                             return;
                     }
@@ -318,25 +377,26 @@ function Transformation() {
 }
 
 /**
- * Returns whether the browser supports XSLT.
+ * Returns whether the browser can transform XML without the polyfill.
  *
  * @return the browser supports XSLT
  * @type boolean
  */
 
 function browserSupportsXSLT() {
-    var support = false;
-    if (window.ActiveXObject !== 'undefined') { // IE 6+
-        support = true;
+    if (window.ActiveXObject || document.hasOwnProperty.call(window, 'ActiveXObject')) {
+        return true;
     }
-    var u = 'undefined';
-    if (typeof XMLHttpRequest != u && typeof XSLTProcessor != u) { // Mozilla 0.9.4+, Opera 9+
-       var processor = new XSLTProcessor();
-       if (typeof processor.transformDocument == 'function') {
-           support = typeof XMLSerializer != u;
-       } else {
-           support = true;
-       }
+    if (typeof XSLTProcessor !== 'function' ||
+        Function.prototype.toString.call(XSLTProcessor).indexOf('[native code]') === -1) {
+        return false;
     }
-    return support;
+
+    // A browser may expose the constructor while disabling native XSLT.
+    try {
+        new XSLTProcessor();
+        return true;
+    } catch (error) {
+        return false;
+    }
 }

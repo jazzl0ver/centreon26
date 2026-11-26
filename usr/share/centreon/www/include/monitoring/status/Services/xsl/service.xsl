@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+<!-- Plugin output uses disable-output-escaping and may contain HTML or bare ampersands. -->
+<xsl:output method="html"/>
 <xsl:variable name="i" select="//i"/>
 <xsl:template match="/">
 <table class="ListTable">
