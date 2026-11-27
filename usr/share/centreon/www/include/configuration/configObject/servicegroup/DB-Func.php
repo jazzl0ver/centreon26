@@ -230,6 +230,8 @@
 
 		/* service templates */
         $retTmp = isset($ret["sg_tServices"]) ? $ret["sg_tServices"] : $form->getSubmitValue("sg_tServices");
+        if (!is_array($retTmp))
+            $retTmp = array();
         for ($i = 0; $i < count($retTmp); $i++)    {
             if (isset($retTmp[$i]) && $retTmp[$i]){
                 $t = preg_split("/\-/", $retTmp[$i]);
@@ -243,6 +245,8 @@
 
 		/* regular services */
 		$retTmp = isset($ret["sg_hServices"]) ? $ret["sg_hServices"] : CentreonUtils::mergeWithInitialValues($form, 'sg_hServices');
+		if (!is_array($retTmp))
+			$retTmp = array();
 		for ($i = 0; $i < count($retTmp); $i++)	{
 			if (isset($retTmp[$i]) && $retTmp[$i]){
 				$t = preg_split("/\-/", $retTmp[$i]);
@@ -256,6 +260,8 @@
 
 		/* hostgroup services */
 		$retTmp = isset($ret["sg_hgServices"]) ? $ret["sg_hgServices"] : CentreonUtils::mergeWithInitialValues($form, 'sg_hgServices');
+		if (!is_array($retTmp))
+			$retTmp = array();
 		for ($i = 0; $i < count($retTmp); $i++)	{
 			$t = preg_split("/\-/", $retTmp[$i]);
 			$resTest = $pearDB->query("SELECT servicegroup_sg_id service FROM servicegroup_relation WHERE hostgroup_hg_id = ".$t[0]." AND service_service_id = ".$t[1]." AND servicegroup_sg_id = ".$sg_id);
