@@ -118,7 +118,6 @@ sed -i "s/@CENTREON_DB_PASS@/$dbpasswd/g" /usr/share/centreon/install/centreon-c
 /usr/bin/mysql -u root centreon < /usr/share/centreon/www/install/createTables.sql
 /usr/bin/mysql -u root centreon_storage < /usr/share/centreon/www/install/createTablesCentstorage.sql
 /usr/bin/mysql -u root centreon_storage < /usr/share/centreon/www/install/installBroker.sql
-/usr/bin/mysql -u root centreon_status < /usr/share/centreon/www/install/createNDODB.sql
 
 # Insert SQL
 /usr/bin/mysql -u root centreon < /usr/share/centreon/www/install/insertMacros.sql
