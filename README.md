@@ -11,7 +11,7 @@ reboot
 
 CENTREON_HOME=/opt/centreon
 mkdir -p $CENTREON_HOME
-git checkout git@github.com:jazzl0ver/centreon26.git $CENTREON_HOME
+git clone git@github.com:jazzl0ver/centreon26.git $CENTREON_HOME
 
 /usr/bin/getent group centreon &>/dev/null || /usr/sbin/groupadd -r centreon
 /usr/bin/getent passwd centreon &>/dev/null || /usr/sbin/useradd -g centreon -m -d $CENTREON_HOME/var/spool/centreon -r centreon 2> /dev/null
