@@ -16,6 +16,7 @@ git clone git@github.com:jazzl0ver/centreon26.git $CENTREON_HOME
 /usr/bin/getent group centreon &>/dev/null || /usr/sbin/groupadd -r centreon
 /usr/bin/getent passwd centreon &>/dev/null || /usr/sbin/useradd -g centreon -m -d $CENTREON_HOME/var/spool/centreon -r centreon 2> /dev/null
 
+mkdir $CENTREON_HOME/usr/share/centreon/filesGeneration $CENTREON_HOME/usr/share/centreon/filesUpload
 chown -R centreon:centreon $CENTREON_HOME/var/log/centreon
 chown -R centreon:centreon $CENTREON_HOME/var/lib/centreon
 chmod -R g+w $CENTREON_HOME/var/lib/centreon
