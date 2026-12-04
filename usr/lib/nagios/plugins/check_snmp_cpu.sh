@@ -1,0 +1,1 @@
+/usr/local/bin/check_snmp_cpu.sh

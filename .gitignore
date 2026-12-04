@@ -1,10 +1,6 @@
-# Local AI assistant configuration
-/.claude/
-/.codex
-
-# Python bytecode and caches
-__pycache__/
-*.py[cod]
-
-# Local SQL backup files
-*.sql.org
+usr/share/centreon/GPL_LIB/SmartyCache/compile
+var/lib/centreon/status
+var/lib/centreon/metrics
+var/log/centreon
+var/lib/centreon/centplugins
+var/lib/centreon/nagios-perf

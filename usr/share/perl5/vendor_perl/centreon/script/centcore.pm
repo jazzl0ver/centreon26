@@ -466,7 +466,7 @@ sub GetPerfData($){
 
     my $localtmpperffile = "$localbasevardir/service-perfdata";
     my $localperffile = $self->getPerfDataFile($self->getLocalServerID());
-    my $move_cmd = "rm -f $distantperffile_buffer 2> /dev/null; cp $distantperffile $distantperffile_buffer 2> /dev/null ; echo \"# New File\" > $distantperffile";
+    my $move_cmd = "flock -x ${distantperffile}.lock -c \"cp $distantperffile $distantperffile_buffer && echo \\\"# New File\\\" > $distantperffile\"";
 
     # Get Perfdata file
     if (!defined($distantperffile)) {
@@ -501,7 +501,7 @@ sub GetPerfData($){
     if (-f $localtmpperffile){
         # Concat poller perfdata to central perfdata.
         $self->{logger}->writeLogDebug("cat $localtmpperffile >> $localperffile");
-        $cmd = "cat $localtmpperffile >> $localperffile";
+	$cmd = "flock -x ${localperffile}.lock -c 'umask 002; cat $localtmpperffile >> $localperffile'";
         
         ($lerror, $stdout) = centreon::common::misc::backtick(command => $cmd,
                                                               logger => $self->{logger},

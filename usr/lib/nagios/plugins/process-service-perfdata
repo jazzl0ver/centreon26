@@ -40,7 +40,8 @@
 #
 
 # Set perfdata file
-PERFFILE="/var/log/nagios/service-perfdata"
+PERFFILE="/var/log/nagios4/service-perfdata"
+LOCKFILE="${PERFFILE}.lock"
 
 # some parameters passed on command line
 TIMET=$1
@@ -50,6 +51,17 @@ HARDSTATE=$4
 SERVICESTATE=$5
 PERFDATA=$6
 
-# Write data in perfdata file
-/usr/bin/printf "%b" "$TIMET\t$HOSTNAME\t$SERVICEDESC\t$HARDSTATE\t$SERVICESTATE\t$PERFDATA\n" >> $PERFFILE
-chmod 664 $PERFFILE
+umask 002
+
+(
+    /usr/bin/flock -x 9 || exit 1
+
+    /usr/bin/printf '%s\t%s\t%s\t%s\t%s\t%s\n' \
+        "$TIMET" \
+        "$HOSTNAME" \
+        "$SERVICEDESC" \
+        "$HARDSTATE" \
+        "$SERVICESTATE" \
+        "$PERFDATA" >> "$PERFFILE"
+
+) 9>>"$LOCKFILE"

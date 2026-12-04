@@ -37,6 +37,7 @@ use File::Copy;
 
 package centreon::centstorage::CentstoragePerfdataFile;
 use centreon::common::misc;
+use Fcntl qw(:flock);
 
 sub new {
     my $class = shift;
@@ -75,10 +76,22 @@ sub compute {
             return -1;
         }
     
-        if (!(File::Copy::move($self->{filename}, $self->{filename} . "_read"))) {
-            $self->{logger}->writeLogError("Cannot move " . $self->{filename} . " file : $!");
-            return -1;
-        }
+	my $lockfile = $self->{filename} . ".lock";
+
+	if (!open(my $lock_fh, '>>', $lockfile)) {
+	    $self->{logger}->writeLogError("Cannot open $lockfile: $!");
+	    return -1;
+	} elsif (!flock($lock_fh, LOCK_EX)) {
+	    $self->{logger}->writeLogError("Cannot lock $lockfile: $!");
+	    return -1;
+	} else {
+	    if (!File::Copy::move($self->{filename}, $self->{filename} . "_read")) {
+	        $self->{logger}->writeLogError("Cannot move perfdata: $!");
+        	return -1;
+	    }
+
+	    close($lock_fh);
+	}
         if (!open($self->{filehandler}, '+< ' . $self->{filename} . "_read")) {
             $self->{logger}->writeLogError("Cannot open " . $self->{filename} . "_read file : $!");
             return -1;
