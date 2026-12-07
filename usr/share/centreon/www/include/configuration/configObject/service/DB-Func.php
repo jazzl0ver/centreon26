@@ -878,7 +878,7 @@ function insertService($ret = array(), $macro_on_demand = null)
     isset($ret["service_process_perf_data"]["service_process_perf_data"]) && $ret["service_process_perf_data"]["service_process_perf_data"] != 2 ? $rq .= "'".$ret["service_process_perf_data"]["service_process_perf_data"]."', " : $rq .= "'2', ";
     isset($ret["service_retain_status_information"]["service_retain_status_information"]) && $ret["service_retain_status_information"]["service_retain_status_information"] != 2 ? $rq .= "'".$ret["service_retain_status_information"]["service_retain_status_information"]."', " : $rq .= "'2', ";
     isset($ret["service_retain_nonstatus_information"]["service_retain_nonstatus_information"]) && $ret["service_retain_nonstatus_information"]["service_retain_nonstatus_information"] != 2 ? $rq .= "'".$ret["service_retain_nonstatus_information"]["service_retain_nonstatus_information"]."', " : $rq .= "'2', ";
-    isset($ret["service_notification_interval"]) && $ret["service_notification_interval"] != NULL ? $rq .= "'".$ret["service_notification_interval"]."', " : $rq .= "NULL, ";
+    isset($ret["service_notification_interval"]) && $ret["service_notification_interval"] !== '' ? $rq .= "'".$ret["service_notification_interval"]."', " : $rq .= "NULL, ";
     isset($ret["service_notifOpts"]) && $ret["service_notifOpts"] != NULL ? $rq .= "'".implode(",", array_keys($ret["service_notifOpts"]))."', " : $rq .= "NULL, ";
     isset($ret["service_notifications_enabled"]["service_notifications_enabled"]) && $ret["service_notifications_enabled"]["service_notifications_enabled"] != 2 ? $rq .= "'".$ret["service_notifications_enabled"]["service_notifications_enabled"]."', " : $rq .= "'2', ";
     $rq .= (isset($ret["contact_additive_inheritance"]) ? 1 : 0) . ', ';
@@ -1661,7 +1661,7 @@ function updateServiceNotifOptionInterval($service_id = null, $ret = array()) {
 
     $rq = "UPDATE service SET " ;
     $rq .= "service_notification_interval = ";
-    isset($ret) && $ret != NULL ? $rq .= "'".$ret."' " : $rq .= "NULL ";
+    isset($ret) && $ret !== '' ? $rq .= "'".$ret."' " : $rq .= "NULL ";
     $rq .= "WHERE service_id = '".$service_id."'";
     $DBRESULT =& $pearDB->query($rq);
 }
@@ -1674,7 +1674,7 @@ function updateServiceNotifOptionInterval_MC($service_id = null) {
 
     $ret = $form->getSubmitValue("service_notification_interval");
 
-    if (isset($ret) && $ret != NULL) {
+    if (isset($ret) && $ret !== '') {
         $rq = "UPDATE service SET " ;
         $rq .= "service_notification_interval = '".$ret."' ";
         $rq .= "WHERE service_id = '".$service_id."'";

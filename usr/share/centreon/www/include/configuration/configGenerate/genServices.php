@@ -328,7 +328,7 @@ if ($oreon->CentreonGMT->used() == 1) {
                 $strTMP .= print_line("notification_period", $timeperiods[$service["timeperiod_tp_id2"]]."_GMT".$gmt);
             }
 
-            if ($service["service_notification_interval"] != NULL) {
+            if (isset($service["service_notification_interval"])) {
                 $strTMP .= print_line("notification_interval", $service["service_notification_interval"]);
             }
             if ($service["service_notification_options"]) {
@@ -714,7 +714,7 @@ if ($oreon->CentreonGMT->used() == 1) {
                 $strTMP .= print_line("retain_status_information", $service["service_retain_status_information"] == 1 ? "1": "0");
             if ($service["service_retain_nonstatus_information"] != 2)
                 $strTMP .= print_line("retain_nonstatus_information", $service["service_retain_nonstatus_information"] == 1 ? "1": "0");
-            if ($service["service_notification_interval"] != NULL)
+            if (isset($service["service_notification_interval"]))
                 $strTMP .= print_line("notification_interval", $service["service_notification_interval"]);
             if ($service["service_first_notification_delay"] != NULL)
                 $strTMP .= print_line("first_notification_delay", $service["service_first_notification_delay"]);

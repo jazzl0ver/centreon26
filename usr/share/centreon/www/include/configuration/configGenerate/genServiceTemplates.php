@@ -243,7 +243,7 @@ while ($service = $DBRESULT->fetchRow()) {
             $npCache[$service["service_id"]] = array("tpl" => $service["service_template_model_stm_id"]);
         }
 			
-        if ($service["service_notification_interval"] != NULL) 
+        if (isset($service["service_notification_interval"]))
             $strTMP .= print_line("notification_interval", $service["service_notification_interval"]);
         if ($service["service_notification_options"]) 
             $strTMP .= print_line("notification_options", $service["service_notification_options"]);

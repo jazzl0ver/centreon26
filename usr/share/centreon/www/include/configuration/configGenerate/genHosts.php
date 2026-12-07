@@ -413,7 +413,7 @@ while ($host = $DBRESULT->fetchRow())	{
                 unset($strTemp);
             }
 
-            if ($host["host_notification_interval"] != NULL)
+            if (isset($host["host_notification_interval"]))
                 $str .= print_line("notification_interval", $host["host_notification_interval"]);
             if ($host["host_first_notification_delay"] != NULL)
                 $str .= print_line("first_notification_delay", $host["host_first_notification_delay"]);

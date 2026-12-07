@@ -722,7 +722,7 @@ function insertHost($ret, $macro_on_demand = NULL) {
     isset($ret["host_process_perf_data"]["host_process_perf_data"]) && $ret["host_process_perf_data"]["host_process_perf_data"] != 2 ? $rq .= "'" . $ret["host_process_perf_data"]["host_process_perf_data"] . "', " : $rq .= "'2', ";
     isset($ret["host_retain_status_information"]["host_retain_status_information"]) && $ret["host_retain_status_information"]["host_retain_status_information"] != 2 ? $rq .= "'" . $ret["host_retain_status_information"]["host_retain_status_information"] . "', " : $rq .= "'2', ";
     isset($ret["host_retain_nonstatus_information"]["host_retain_nonstatus_information"]) && $ret["host_retain_nonstatus_information"]["host_retain_nonstatus_information"] != 2 ? $rq .= "'" . $ret["host_retain_nonstatus_information"]["host_retain_nonstatus_information"] . "', " : $rq .= "'2', ";
-    isset($ret["host_notification_interval"]) && $ret["host_notification_interval"] != NULL ? $rq .= "'" . $ret["host_notification_interval"] . "', " : $rq .= "NULL, ";
+    isset($ret["host_notification_interval"]) && $ret["host_notification_interval"] !== '' ? $rq .= "'" . $ret["host_notification_interval"] . "', " : $rq .= "NULL, ";
     isset($ret["host_first_notification_delay"]) && $ret["host_first_notification_delay"] != NULL ? $rq .= "'" . $ret["host_first_notification_delay"] . "', " : $rq .= "NULL, ";
     isset($ret["host_notifOpts"]) && $ret["host_notifOpts"] != NULL ? $rq .= "'" . implode(",", array_keys($ret["host_notifOpts"])) . "', " : $rq .= "NULL, ";
     isset($ret["host_notifications_enabled"]["host_notifications_enabled"]) && $ret["host_notifications_enabled"]["host_notifications_enabled"] != 2 ? $rq .= "'" . $ret["host_notifications_enabled"]["host_notifications_enabled"] . "', " : $rq .= "'2', ";
@@ -1992,7 +1992,7 @@ function updateHostNotifOptionInterval($host_id = null, $ret = array()) {
 
     $rq = "UPDATE host SET ";
     $rq .= "host_notification_interval = ";
-    isset($ret) && $ret != NULL ? $rq .= "'" . $ret . "' " : $rq .= "NULL ";
+    isset($ret) && $ret !== '' ? $rq .= "'" . $ret . "' " : $rq .= "NULL ";
     $rq .= "WHERE host_id = '" . $host_id . "'";
     $DBRESULT = & $pearDB->query($rq);
 }
@@ -2008,7 +2008,7 @@ function updateHostNotifOptionInterval_MC($host_id = null) {
 
     $ret = $form->getSubmitValue("host_notification_interval");
 
-    if (isset($ret) && $ret != NULL) {
+    if (isset($ret) && $ret !== '') {
         $rq = "UPDATE host SET ";
         $rq .= "host_notification_interval = '" . $ret . "' ";
         $rq .= "WHERE host_id = '" . $host_id . "'";
