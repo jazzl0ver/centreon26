@@ -219,7 +219,7 @@ try {
      */
     if ($generate) {
         $pearDBO = new CentreonDB('centstorage');
-        $tabs = $oreon->user->access->getPollerAclConf(array('fields'     => array('id', 'name', 'localhost', 'monitoring_engine'),
+        $tabs = $oreon->user->access->getPollerAclConf(array('fields'     => array('id', 'name', 'localhost', 'monitoring_engine', 'engine_version'),
                                                              'order'      => array('name'),
                                                              'keys'       => array('id'),
                                                              'conditions' => array('ns_activate' => '1')));

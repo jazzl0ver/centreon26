@@ -57,6 +57,12 @@
 		print "Cannot update interval_length informations. Please check SQL logs.\n<br>";
 	}
 	
+	// New Nagios pollers use Core 4 defaults until the engine version is discovered.
+	if (($tab['monitoring_engine'] ?? null) === 'NAGIOS'
+		&& (empty($tab['engine_version']) || (int) $tab['engine_version'] >= 4)) {
+		unset($nagios['sleep_time'], $nagios['command_check_interval']);
+	}
+
 	$nagios["cfg_dir"] = NULL;
 	foreach ($nagios as $key => $value)	{
 		if ($value != NULL && $key != "nagios_id" && $key != "nagios_name" && $key != "nagios_server_id" && $key != "nagios_comment" && $key != "nagios_activate")	{
