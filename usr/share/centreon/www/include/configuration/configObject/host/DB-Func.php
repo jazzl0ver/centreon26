@@ -2319,8 +2319,7 @@ function updateHostTemplateService($host_id = null) {
         $rq = "DELETE FROM host_service_relation ";
         $rq .= "WHERE host_host_id = '" . $host_id . "'";
         $DBRESULT2 = $pearDB->query($rq);
-        $ret = array();
-        $ret = $form->getSubmitValue("host_svTpls");
+        $ret = $form->getSubmitValue("host_svTpls") ?? array();
         for ($i = 0; $i < count($ret); $i++) {
             if (isset($ret[$i]) && $ret[$i] != "") {
                 $rq = "INSERT INTO host_service_relation ";
@@ -2359,7 +2358,7 @@ function updateHostTemplateService_MC($host_id = null) {
             $svtpls [$arr["service_service_id"]] = $arr["service_service_id"];
         }
 
-        $ret = $form->getSubmitValue("host_svTpls");
+        $ret = $form->getSubmitValue("host_svTpls") ?? array();
         for ($i = 0; $i < count($ret); $i++) {
             if (!isset($svtpls[$ret[$i]])) {
                 $rq = "INSERT INTO host_service_relation ";
