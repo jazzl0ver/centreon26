@@ -186,9 +186,9 @@ while ($service = $DBRESULT->fetchRow()) {
         if ($service["service_max_check_attempts"] != NULL) 
             $strTMP .= print_line("max_check_attempts", $service["service_max_check_attempts"]);
         if ($service["service_normal_check_interval"] != NULL) 
-            $strTMP .= print_line("normal_check_interval", $service["service_normal_check_interval"]);
+            $strTMP .= print_line("check_interval", $service["service_normal_check_interval"]);
         if ($service["service_retry_check_interval"] != NULL) 
-            $strTMP .= print_line("retry_check_interval", $service["service_retry_check_interval"]);
+            $strTMP .= print_line("retry_interval", $service["service_retry_check_interval"]);
         if ($service["service_active_checks_enabled"] != 2) 
             $strTMP .= print_line("active_checks_enabled", $service["service_active_checks_enabled"] == 1 ? "1": "0");
         if ($service["service_passive_checks_enabled"] != 2) 

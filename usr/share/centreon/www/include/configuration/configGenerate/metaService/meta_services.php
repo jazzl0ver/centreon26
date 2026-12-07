@@ -91,8 +91,8 @@
 		$strEval .= print_line("host_name", "_Module_Meta");
 		$strEval .= print_line("check_command", "check_meta!" . $meta["meta_id"]);
 		$strEval .= print_line("max_check_attempts", $meta["max_check_attempts"]);
-		$strEval .= print_line("normal_check_interval", $meta["normal_check_interval"]);
-		$strEval .= print_line("retry_check_interval", $meta["retry_check_interval"]);
+		$strEval .= print_line("check_interval", $meta["normal_check_interval"]);
+		$strEval .= print_line("retry_interval", $meta["retry_check_interval"]);
 		$strEval .= print_line("active_checks_enabled", "1");
 		$strEval .= print_line("passive_checks_enabled", "0");
 
