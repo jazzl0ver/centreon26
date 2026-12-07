@@ -2120,7 +2120,7 @@ function updateHostHostGroup($host_id, $ret = array()) {
     $rq = "DELETE FROM hostgroup_relation ";
     $rq .= "WHERE host_host_id = '" . $host_id . "'";
     $DBRESULT = $pearDB->query($rq);
-    isset($ret["host_hgs"]) ? $ret = $ret["host_hgs"] : $ret = $form->getSubmitValue("host_hgs");
+    $ret = $ret["host_hgs"] ?? $form->getSubmitValue("host_hgs") ?? array();
     $hgsNEW = array();
     for ($i = 0; $i < count($ret); $i++) {
         $rq = "INSERT INTO hostgroup_relation ";
@@ -2170,7 +2170,7 @@ function updateHostHostGroup_MC($host_id, $ret = array()) {
         $hgs[$arr["hostgroup_hg_id"]] = $arr["hostgroup_hg_id"];
     }
 
-    $ret = $form->getSubmitValue("host_hgs");
+    $ret = $form->getSubmitValue("host_hgs") ?? array();
     for ($i = 0; $i < count($ret); $i++) {
         if (!isset($hgs[$ret[$i]])) {
             $rq = "INSERT INTO hostgroup_relation ";
